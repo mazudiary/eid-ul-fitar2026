@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#01010c">
+<title>Eid Mubarak My Premii 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@200;300;400;600&family=Dancing+Script:wght@600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ─── CURSORS ─── -->
+<div id="cur"></div>
+<div id="curdot"></div>
+
+<!-- ─────────────────────────────────────────
+     LOCK SCREEN
+───────────────────────────────────────── -->
+<div id="lock">
+  <canvas id="lpc"></canvas>
+
+  <!-- Orbiting decoration rings -->
+  <div class="orbit-ring" style="width:min(520px,110vw);height:min(520px,110vw);border-color:rgba(240,192,96,.04);--os:55s"></div>
+  <div class="orbit-ring" style="width:min(380px,85vw);height:min(380px,85vw);border-color:rgba(245,184,204,.06);--os:38s;animation-direction:reverse"></div>
+  <div class="orbit-ring" style="width:min(260px,62vw);height:min(260px,62vw);border-color:rgba(201,160,240,.05);--os:26s"></div>
+
+  <!-- Crescent moon -->
+  <div class="lock-moon">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="58" fill="rgba(240,192,96,.03)"/>
+      <path d="M60 12C93 12 108 36 108 60C108 84 93 108 60 108C44 108 30 101 20 90C33 92 46 90 56 81C70 68 76 50 72 34C69 22 65 14 60 12Z" fill="rgba(240,220,150,.5)"/>
+      <circle cx="60" cy="60" r="55" stroke="rgba(240,192,96,.06)" stroke-width="6" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="lcard">
+    <p class="ltop-label">☪ A Secret Eid Surprise ☪</p>
+
+    <!-- Animated envelope -->
+    <div class="env-wrap">
+      <div class="env-body">
+        <div class="env-flap"></div>
+        <div class="env-heart">💌</div>
+      </div>
+      <div class="wseal">💖</div>
+    </div>
+
+    <div class="ldiv"></div>
+
+    <p style="font-family:var(--U);font-size:.58rem;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;margin-bottom:.35rem">This surprise was prepared with love for</p>
+    <h2 class="lname">Farzana Hossain Lopa</h2>
+    <p class="lfrom">From <span>Basharul Alam Mazu</span> - with his whole heart 💖</p>
+
+    <div class="linp-wrap">
+      <input type="password" id="lpwd" class="linp" placeholder="Enter the secret word…" autocomplete="off">
+      <button class="leye" id="leye" onclick="togglePwd()">👁</button>
+    </div>
+    <button class="lbtn" onclick="tryUnlock()">Open with Love 💝</button>
+    <p class="lhint">Hint: <span>The name he calls you with all his heart 💕</span></p>
+    <p id="lerr">Not quite… try again my Premii 💖</p>
+
+    <div class="ldiv"></div>
+    <p style="font-family:var(--B);font-style:italic;font-size:.76rem;color:var(--dim);line-height:1.65">
+      "Every Eid becomes more beautiful<br>because you are in my life."
+    </p>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────
+     BG CANVASES
+───────────────────────────────────────── -->
+<canvas id="gc"></canvas>
+<canvas id="ac"></canvas>
+<canvas id="mc"></canvas>
+<div id="cl"></div>
+<canvas id="cc"></canvas>
+
+<!-- ─── CHROME ─── -->
+<div id="prog"></div>
+<button id="mbtn" title="Music">🎵</button>
+<button id="btop" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ─────────────────────────────────────────
+     MAIN SITE
+───────────────────────────────────────── -->
+<div id="site">
+<main>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div id="lwrap"></div><!-- lanterns -->
+  <span class="lily" style="top:9%;left:4%;font-size:2.2rem;--ldl:0s">🌸</span>
+  <span class="lily" style="top:13%;right:12%;font-size:1.7rem;--ldl:2s">🌸</span>
+  <span class="lily" style="bottom:24%;left:6%;font-size:1.4rem;--ldl:4s">🌸</span>
+  <span class="lily" style="bottom:20%;right:7%;font-size:1.9rem;--ldl:1.5s">🌸</span>
+
+  <p class="h-crescent">☪ عيد مبارك ☪</p>
+  <p class="h-eye">A gift from Basharul · To his Premii · Eid 1446H</p>
+  <h1>Eid Mubarak<br>My Premii 💖</h1>
+  <div class="h-typing"><span id="typed"></span><span class="blink"></span></div>
+  <p class="h-lang">Valobashiii Valobashaa 😘💖</p>
+  <div class="h-scroll"><span>Scroll to feel the love</span><div class="h-chev"></div></div>
+</section>
+
+<!-- ══ MARQUEE BAND ══ -->
+<div id="band">
+  <div class="band-inner" id="band-inner"></div>
+</div>
+
+<!-- ══ NICKNAMES ══ -->
+<section id="nicks">
+  <div class="sc">
+    <p class="sey">She is called by many beautiful names</p>
+    <h2 class="sti">Names of Love</h2>
+    <div class="sdiv"></div>
+    <div class="ncloud" id="ncloud"></div>
+  </div>
+</section>
+
+<!-- ══ MESSAGES ══ -->
+<section id="msgs">
+  <div class="sc">
+    <p class="sey">Words straight from his heart</p>
+    <h2 class="sti">Eid Salami, My Premii</h2>
+    <div class="sdiv"></div>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<!-- ══ TIMELINE ══ -->
+<section id="tl">
+  <div class="sc">
+    <p class="sey">How it all began</p>
+    <h2 class="sti">Our Love Story</h2>
+    <div class="sdiv"></div>
+    <div class="tl-track" id="tltrack"></div>
+    <p style="text-align:center;font-family:var(--U);font-size:.58rem;letter-spacing:.25em;color:var(--dim);text-transform:uppercase;margin-top:.8rem">← Swipe to explore →</p>
+  </div>
+</section>
+
+<!-- ══ ROSE GARDEN ══ -->
+<section id="garden">
+  <div class="sc">
+    <p class="sey">Plant your love</p>
+    <h2 class="sti">Our Rose Garden 🌹</h2>
+    <div class="sdiv"></div>
+    <p style="font-family:var(--B);font-style:italic;color:var(--dim);text-align:center;font-size:.9rem;margin-bottom:.9rem">Tap anywhere in the garden to plant a flower for Premii 🌸</p>
+    <div class="gcanvas-wrap">
+      <canvas id="gcanvas"></canvas>
+      <p class="ghint">Tap to plant a flower</p>
+    </div>
+    <p class="gcnt">You have planted <span id="gcnt">0</span> flowers for Premii 💕</p>
+    <div class="gbtns">
+      <button class="gbtn sel" id="gbtn-rose" onclick="setFtype('rose',this)">🌹 Rose</button>
+      <button class="gbtn" id="gbtn-lily" onclick="setFtype('lily',this)">🌸 Lily</button>
+      <button class="gbtn" id="gbtn-star" onclick="setFtype('star',this)">✨ Star</button>
+      <button class="gbtn" style="color:var(--dim)" onclick="clearGarden()">Clear</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOVE LETTER ══ -->
+<section id="letter">
+  <div class="sc">
+    <p class="sey">A letter sealed with love</p>
+    <h2 class="sti">Letter to Premii 💌</h2>
+    <div class="sdiv"></div>
+    <div class="env3d">
+      <div class="env3d-inner">
+        <div class="env-back"></div>
+        <div class="env-flap3" id="eflap3">
+          <svg viewBox="0 0 300 90" preserveAspectRatio="none"><polygon points="0,0 300,0 150,90" fill="#1c0c32" stroke="rgba(240,192,96,.28)" stroke-width="1"/></svg>
+        </div>
+        <div class="env-bot">
+          <svg viewBox="0 0 300 75" preserveAspectRatio="none"><polygon points="0,75 300,75 150,0" fill="#120820"/></svg>
+        </div>
+        <div class="eseal" id="eseal" onclick="openLetter()">💍</div>
+      </div>
+    </div>
+    <p class="letter-hint" id="lhint">Tap the seal to open 💝</p>
+    <div class="paper" id="lpaper">
+      <div class="paper-hdr">Eid Mubarak · 1446H</div>
+      <div class="paper-body">
+        <p>My dearest Premii,</p>
+        <p>On this beautiful Eid, I find myself thinking only of you. Every moment we've shared has become my most treasured memory.</p>
+        <p>You are the peace in my heart when the world feels heavy. You are the light in my eyes when everything feels dark.</p>
+        <p>I don't know how to thank Allah enough for placing you in my life - my answered dua, my living miracle.</p>
+        <p>Every Eid I pray the same thing: that I get to celebrate every single one with you, forever.</p>
+        <p>Until then, know that you are loved beyond all words.</p>
+      </div>
+      <div class="paper-sig">- Your Basharul 😘💖</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WISH STARS ══ -->
+<section id="wishes">
+  <div class="sc">
+    <p class="sey">Seven wishes for our future</p>
+    <h2 class="sti">Wish Upon a Star ✨</h2>
+    <div class="sdiv"></div>
+    <p style="font-family:var(--B);font-style:italic;color:var(--dim);font-size:.88rem;margin-bottom:1rem">Tap each star to reveal a wish for us 💫</p>
+    <div class="wgrid" id="wgrid"></div>
+    <div class="wpanel" id="wpanel">
+      <p class="wtext" id="wtxt"></p>
+      <p class="wsub" id="wsub"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DREAMS ══ -->
+<section id="dreams">
+  <div class="sc">
+    <p class="sey">What I dream of with you</p>
+    <h2 class="sti">Our Future Together</h2>
+    <div class="sdiv"></div>
+    <div class="dgrid" id="dgrid"></div>
+  </div>
+</section>
+
+<!-- ══ SECRET ══ -->
+<section id="secret">
+  <div class="sc">
+    <p class="sey">A secret only for Premii</p>
+    <h2 class="sti">Unlock the Surprise 🔐</h2>
+    <div class="sdiv"></div>
+    <span class="slock-icon">🔐</span>
+    <p class="slabel">There is a very special message hidden inside.<br>Only Premii knows the code…</p>
+    <p class="shint">Hint: Our dream for 2026 💍</p>
+    <div class="srow">
+      <input type="text" id="sinp" class="sinp" placeholder="Enter the code…" autocomplete="off">
+      <button class="sgo" onclick="checkSecret()">Unlock 🔓</button>
+    </div>
+    <p class="serr" id="serr">Not quite… try again 💕</p>
+    <div id="proposal">
+      <span class="pemo">💍🌙💖</span>
+      <p class="ptxt">"My Bibijan,<br>will you celebrate every Eid<br>of my life with me forever?"</p>
+      <p class="psub">From the deepest corner of my heart, my Premii.<br>You are my answered prayer. You are my Eid. You are my everything.</p>
+      <p class="psig">- Your Basharul, forever & always 😘💖</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DUA ══ -->
+<section id="dua">
+  <div class="sc">
+    <p class="sey">A prayer from the heart</p>
+    <h2 class="sti">Our Eid Dua 🤲</h2>
+    <div class="sdiv"></div>
+    <p class="dstar">✦ &nbsp; ✦ &nbsp; ✦</p>
+    <p class="darabic">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</p>
+    <p class="dtext">
+      Ya Allah, <span>protect our love.</span><br>
+      Bless our future nikah with Your mercy and light.<br>
+      Allow us to celebrate <span>every Eid together,</span><br>
+      wrapped in Your grace and each other's love.<br>
+      Keep Basharul and Farzana united<br>
+      in this world, and in <span>Jannatul Ferdous</span> - forever.
+    </p>
+    <span class="ameen">Ameen 🤲</span>
+  </div>
+</section>
+
+</main>
+<footer>
+  <p class="fnames">Basharul <span>&amp;</span> Farzana</p>
+  <p class="ftag">"Valobashiii Valobashaa" · Since June 17, 2025</p>
+  <p><span class="fh">😘</span>&nbsp;<span style="color:var(--gold)">💖</span>&nbsp;<span class="fh" style="animation-delay:.4s">🌸</span></p>
+  <p class="fnote">Made with infinite love · Eid Mubarak 1446H · For Premii only 💕</p>
+</footer>
+</div><!-- /#site -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
